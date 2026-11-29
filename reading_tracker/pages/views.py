@@ -10,12 +10,23 @@ def homePageView(request):
 
 @login_required
 def bookDetailView(request):
-    book_id = request.GET.get('bookid')
-    book = get_object_or_404(Book, pk=book_id)
-    return render(request, 'pages/book.html', {'book': book})
+    book = get_object_or_404(Book, pk=request.GET.get('bookid'))
+    if request.user == book.user:
+        return render(request, 'pages/book.html', {'book': book})
+    return redirect('/')
 
 @login_required
 def addBookView(request):
     author, _ = Author.objects.get_or_create(first_name=request.POST.get('author_firstname'), surname=request.POST.get('author_surname'))
     Book.objects.get_or_create(user=request.user, title=request.POST.get('title'), author=author)
+    return redirect('/')
+
+@login_required
+def deleteBookView(request):
+    book = get_object_or_404(Book, pk=request.GET.get('bookid'))
+    if request.user == book.user:
+        author=book.author
+        book.delete()
+        if not Book.objects.filter(author=author).exists():
+            author.delete()
     return redirect('/')

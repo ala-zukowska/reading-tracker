@@ -22,7 +22,13 @@
         <h2>Your books</h2>
         <ul>
         {% for book in books %}
-            <li><a href="{% url 'book_detail' %}?bookid={{ book.id }}">{{ book.title }}</a></li>
+            <li>
+                <a href="{% url 'book_detail' %}?bookid={{ book.id }}">{{ book.title }}</a>
+                <form action="{% url 'book_delete' %}?bookid={{ book.id }}" method="POST">
+                    {% csrf_token %}
+                    <button>Delete</button>
+                </form>
+            </li>
         {% endfor %}
         </ul>
 
@@ -31,7 +37,7 @@
             {% csrf_token %}
             <label for="title">Title:</label><br/>
             <input type="text" id="title" name="title" placeholder="Title" required="True"><br/>
-            <label for="author">Author:</label><br/>
+            <label>Author:</label><br/>
             <input type="text" id="author_firstname" name="author_firstname" placeholder="First name" required="True"><br/>
             <input type="text" id="author_surname" name="author_surname" placeholder="Surname" required="True"><br/>
             <input type="submit" value="Save book">
