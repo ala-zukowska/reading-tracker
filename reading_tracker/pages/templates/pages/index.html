@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+    <head>
+        <title>My Shelf</title>
+    </head>
+ 
+ 
+    <body>
+		<h1>My Shelf</h1>
+ 
+        <table>
+		<tr>
+		<th style="text-align:left">Username: <td>{{user.username}} 
+		</table>
+ 
+ 
+        <form action='logout/' method="POST">
+			{% csrf_token %}
+            <input type="submit" value="Logout"/>
+        </form>
+		
+        <h2>Your books</h2>
+        <ul>
+        {% for book in books %}
+            <li><a href="{% url 'book_detail' %}?bookid={{ book.id }}">{{ book.title }}</a></li>
+        {% endfor %}
+        </ul>
+
+        <h2>Add book</h2>
+        <form action="{% url 'book_add' %}" method="POST">
+            {% csrf_token %}
+            <label for="title">Title:</label><br/>
+            <input type="text" id="title" name="title" placeholder="Title" required="True"><br/>
+            <label for="author">Author:</label><br/>
+            <input type="text" id="author_firstname" name="author_firstname" placeholder="First name" required="True"><br/>
+            <input type="text" id="author_surname" name="author_surname" placeholder="Surname" required="True"><br/>
+            <input type="submit" value="Save book">
+        </form>
+        
+    </body>
+ 
+ 
+    </body>
+</html>

@@ -2,6 +2,9 @@ from django.contrib import admin
 
 from .models import Book, Author, Private_Note
 
-admin.site.register(Book)
+@admin.register(Book)
+class BookAdmin(admin.ModelAdmin):
+    list_display = ('id', 'title', 'author', 'rating')
+
 admin.site.register(Author)
 admin.site.register(Private_Note)
