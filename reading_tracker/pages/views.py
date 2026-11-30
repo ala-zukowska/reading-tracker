@@ -1,6 +1,6 @@
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth.decorators import login_required
-from .models import Book, Author
+from .models import Book, Author, Private_Note
 from django.views import generic
 
 @login_required
@@ -10,10 +10,9 @@ def homePageView(request):
 
 @login_required
 def bookDetailView(request):
-    book = get_object_or_404(Book, pk=request.GET.get('bookid'))
-    if request.user == book.user:
-        return render(request, 'pages/book.html', {'book': book})
-    return redirect('/')
+    book = get_object_or_404(Book, pk=request.GET.get('bookid'), user=request.user)
+    notes = Private_Note.objects.filter(book=book)
+    return render(request, 'pages/book.html', {'book': book, 'notes': notes})
 
 @login_required
 def addBookView(request):
@@ -23,10 +22,25 @@ def addBookView(request):
 
 @login_required
 def deleteBookView(request):
-    book = get_object_or_404(Book, pk=request.GET.get('bookid'))
-    if request.user == book.user:
+    if request.method == 'POST':
+        book = get_object_or_404(Book, pk=request.GET.get('bookid'), user=request.user)
         author=book.author
         book.delete()
         if not Book.objects.filter(author=author).exists():
             author.delete()
     return redirect('/')
+
+@login_required
+def addNoteView(request):
+    book = get_object_or_404(Book, pk=request.GET.get('bookid'), user=request.user)
+    Private_Note.objects.create(book=book, text= request.POST.get('note_text'))
+    return redirect(f'/book/?bookid={book.id}')
+
+@login_required
+def deleteNoteView(request):
+    if request.method == 'POST':
+        note = get_object_or_404(Private_Note, pk=request.GET.get('noteid'))
+        book_id = note.book.id
+        if request.user == note.book.user:
+            note.delete()
+    return redirect(f'/book/?bookid={book_id}')

@@ -18,6 +18,6 @@ class Book(models.Model):
 
 class Private_Note(models.Model):
     book = models.ForeignKey(Book, on_delete=models.CASCADE)
-    note_text = models.TextField()
+    text = models.TextField()
     def __str__(self):
-            return self.note_text
+            return self.text

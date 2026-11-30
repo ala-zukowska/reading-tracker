@@ -2,4 +2,24 @@
 <ul>
     <li>Author: {{ book.author }}</li>
     <li>Rating: {{ book.rating }}</li>
+    <li>Book Diary:
+        <ul>
+            {% for note in notes %}
+            <li>
+                {{ note.text }}
+                <form action="{% url 'note_delete' %}?noteid={{ note.id }}" method="POST">
+                    {% csrf_token %}
+                    <button>Delete</button>
+                </form>
+            </li>
+            {% endfor %}
+        </ul>
+    </li>
 </ul>
+<h2>Add diary entry</h2>
+<form action="{% url 'note_add' %}?bookid={{ book.id }}" method="POST">
+    {% csrf_token %}
+    <label for="note_text">Text:</label><br/>
+    <input type="text" id="note_text" name="note_text" required="True"><br/>
+    <input type="submit" value="Save note">
+</form>

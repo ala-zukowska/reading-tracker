@@ -1,10 +1,12 @@
 from django.urls import path
 
-from .views import homePageView, bookDetailView, addBookView, deleteBookView
+from . import views
 
 urlpatterns = [
-    path('', homePageView, name='home'),
-    path('book/', bookDetailView, name='book_detail'),
-    path('book/add/', addBookView, name='book_add'),
-    path('book/delete/', deleteBookView, name="book_delete")
+    path('', views.homePageView, name='home'),
+    path('book/', views.bookDetailView, name='book_detail'),
+    path('book/add/', views.addBookView, name='book_add'),
+    path('book/delete/', views.deleteBookView, name="book_delete"),
+    path('note/add/', views.addNoteView, name='note_add'),
+    path('note/delete/', views.deleteNoteView, name="note_delete")
 ]
