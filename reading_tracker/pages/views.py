@@ -1,7 +1,7 @@
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth.decorators import login_required
 from .models import Book, Author, Private_Note
-from .forms import BookStatusForm
+from .forms import BookForm
 
 @login_required
 def homePageView(request):
@@ -10,7 +10,7 @@ def homePageView(request):
         books = Book.objects.filter(user=request.user)
     else:
         books = Book.objects.filter(user=request.user, status=status)
-    return render(request, 'pages/index.html', {'books': books, 'form': BookStatusForm()})
+    return render(request, 'pages/index.html', {'books': books, 'form': BookForm()})
 
 @login_required
 def bookDetailView(request):
@@ -21,10 +21,10 @@ def bookDetailView(request):
 @login_required
 def addBookView(request):
     if request.method == 'POST':
-        form = BookStatusForm(request.POST)
+        form = BookForm(request.POST)
         if form.is_valid():
             author, _ = Author.objects.get_or_create(first_name=request.POST.get('author_firstname'), surname=request.POST.get('author_surname'))
-            Book.objects.get_or_create(user=request.user, title=request.POST.get('title'), author=author, defaults={"status": form.cleaned_data["status"]})
+            Book.objects.get_or_create(user=request.user, title=form.cleaned_data["title"], author=author, defaults={"status": form.cleaned_data["status"], "rating": form.cleaned_data["rating"]})
     return redirect('/')
 
 @login_required
