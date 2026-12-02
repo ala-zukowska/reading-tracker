@@ -19,6 +19,22 @@ def bookDetailView(request):
     return render(request, 'pages/book.html', {'book': book, 'notes': notes})
 
 @login_required
+def editBookView(request):
+    book = get_object_or_404(Book, pk=request.GET.get('bookid'), user=request.user)
+    old_author = book.author
+    if request.method == 'POST':
+        form = BookForm(request.POST, instance=book)
+        if form.is_valid():
+            book = form.save(commit=False)
+            author, _ = Author.objects.get_or_create(first_name=request.POST.get('author_firstname'), surname=request.POST.get('author_surname'))
+            book.author = author
+            book.save()
+            if not Book.objects.filter(author=old_author).exists():
+                old_author.delete()
+        return redirect(f'/book/?bookid={book.id}')
+    return render(request, 'pages/book_edit.html', {'book': book, 'form': BookForm(instance=book)})
+
+@login_required
 def addBookView(request):
     if request.method == 'POST':
         form = BookForm(request.POST)

@@ -1,8 +1,8 @@
 <h1>{{ book.title }}</h1>
 <ul>
     <li>Author: {{ book.author }}</li>
-    <li>Rating: {{ book.rating }}</li>
     <li>Status: {{ book.get_status_display }}</li>
+    <li>Rating: {{ book.rating }}</li>
     <li>Book Diary:
         <ul>
             {% for note in notes %}
@@ -24,3 +24,5 @@
     <input type="text" id="note_text" name="note_text" required="True"><br/>
     <input type="submit" value="Save note">
 </form>
+
+<a href="{% url 'book_edit' %}?bookid={{ book.id }}">Edit book</a>

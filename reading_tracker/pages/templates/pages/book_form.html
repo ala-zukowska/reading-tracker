@@ -1,0 +1,19 @@
+{% load static %}
+<form action="{{ form_action }}{% if book_id %}?bookid={{ book_id }}{% endif %}" method="POST">
+    {% csrf_token %}
+    <label for="{{ form.title.id_for_label }}">Title:</label><br/>
+    {{ form.title }}<br/>
+    <fieldset>
+        <legend>Author:</legend>
+        <input type="text" id="author_firstname" name="author_firstname" value="{{ book.author.first_name }}" placeholder="First name" required="True"><br/>
+        <input type="text" id="author_surname" name="author_surname" value="{{ book.author.surname }}" placeholder="Surname" required="True"><br/>
+    </fieldset>
+    <label for="{{ form.status.id_for_label }}">Status:</label><br/>
+    {{ form.status }}<br/>
+    <div id="rating_wrapper" style="display: none;">
+        <label for="{{ form.rating.id_for_label }}">Rating:</label><br/>
+        {{ form.rating }}<br/>
+    </div>
+    <input type="submit" value="Save book">
+</form>
+<script src="{% static 'pages/js/add_book_form.js' %}"></script>
