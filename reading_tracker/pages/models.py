@@ -13,6 +13,13 @@ class Book(models.Model):
     title = models.CharField(max_length=200)
     author = models.ForeignKey(Author, on_delete=models.PROTECT)
     rating = models.IntegerField(blank=True, null=True, validators=[MinValueValidator(1), MaxValueValidator(5)])
+
+    class Status(models.IntegerChoices):
+         CR = 1, "In progress"
+         TBR = 2, "To be read"
+         FIN = 3, "Finished"
+    status = models.IntegerField(choices=Status.choices, default=Status.TBR)
+    
     def __str__(self):
         return self.title
 

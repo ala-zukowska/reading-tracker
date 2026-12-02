@@ -13,11 +13,15 @@
 		<th style="text-align:left">Username: <td>{{user.username}} 
 		</table>
  
- 
         <form action='logout/' method="POST">
 			{% csrf_token %}
             <input type="submit" value="Logout"/>
         </form>
+
+        <br><br><a href="{% url 'home' %}">All books</a>
+        <a href="{% url 'home' %}?status=1">In progress</a>
+        <a href="{% url 'home' %}?status=2">To be read</a>
+        <a href="{% url 'home' %}?status=3">Finished</a>
 		
         <h2>Your books</h2>
         <ul>
@@ -40,6 +44,8 @@
             <label>Author:</label><br/>
             <input type="text" id="author_firstname" name="author_firstname" placeholder="First name" required="True"><br/>
             <input type="text" id="author_surname" name="author_surname" placeholder="Surname" required="True"><br/>
+            <label>Status:</label><br/>
+            {{ form.status }}<br/>
             <input type="submit" value="Save book">
         </form>
         

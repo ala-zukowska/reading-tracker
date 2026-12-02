@@ -2,6 +2,7 @@
 <ul>
     <li>Author: {{ book.author }}</li>
     <li>Rating: {{ book.rating }}</li>
+    <li>Status: {{ book.get_status_display }}</li>
     <li>Book Diary:
         <ul>
             {% for note in notes %}
