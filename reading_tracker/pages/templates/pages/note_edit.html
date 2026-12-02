@@ -1,0 +1,7 @@
+<h2>Edit diary entry</h2>
+<form action="{% url 'note_edit' %}?noteid={{ note.id }}" method="POST">
+    {% csrf_token %}
+    <label for="note_text">Text:</label><br/>
+    <textarea id="note_text" name="note_text" rows="25" cols="100" placeholder="Enter text" required="True">{{ note.text }}</textarea><br/>
+    <input type="submit" value="Save note">
+</form>

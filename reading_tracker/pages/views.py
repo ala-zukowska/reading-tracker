@@ -56,7 +56,8 @@ def deleteBookView(request):
 @login_required
 def addNoteView(request):
     book = get_object_or_404(Book, pk=request.GET.get('bookid'), user=request.user)
-    Private_Note.objects.create(book=book, text= request.POST.get('note_text'))
+    if request.method == 'POST':
+        Private_Note.objects.create(book=book, text= request.POST.get('note_text'))
     return redirect(f'/book/?bookid={book.id}')
 
 @login_required
@@ -67,3 +68,12 @@ def deleteNoteView(request):
         if request.user == note.book.user:
             note.delete()
     return redirect(f'/book/?bookid={book_id}')
+
+@login_required
+def editNoteView(request):
+    note = get_object_or_404(Private_Note, pk=request.GET.get('noteid'), book__user=request.user)
+    if request.method == 'POST':
+        note.text = request.POST.get('note_text')
+        note.save()
+        return redirect(f'/book/?bookid={note.book.pk}')
+    return render(request, 'pages/note_edit.html', {'note': note})

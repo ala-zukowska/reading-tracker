@@ -12,6 +12,7 @@
                     {% csrf_token %}
                     <button>Delete</button>
                 </form>
+                <a href="{% url 'note_edit' %}?noteid={{ note.id }}">Edit entry</a>
             </li>
             {% endfor %}
         </ul>
