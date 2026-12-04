@@ -1,6 +1,22 @@
-<h2>Login</h2>
-<form method="post">
-  {% csrf_token %}
-  {{ form.as_p }}
-  <button type="submit">Login</button>
-</form>
+{% load static %}
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+    <head>
+        <title>Login</title>
+        <link rel="stylesheet" type="text/css" href="{% static 'pages/css/style.css' %}">
+    </head>
+    <body>
+        <header></header>
+
+        <h2>Login</h2>
+        <form method="post">
+          {% csrf_token %}
+          {{ form.as_p }}
+          <button type="submit">Login</button>
+        </form>
+
+        <footer>
+            <p>Header banner is an image derived from <a href="https://www.magnific.com/">magnific.com</a></p>
+        </footer>
+    </body>
+</html>

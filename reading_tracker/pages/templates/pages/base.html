@@ -1,0 +1,38 @@
+{% load static %}
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+    <head>
+        <title>{% block title %}My Shelf{% endblock %}</title>
+        <link rel="stylesheet" type="text/css" href="{% static 'pages/css/style.css' %}">
+    </head>
+    <body>
+        <header>
+            <a href="{% url 'home' %}" id="homeButton" class="button">
+                <img src="{% static 'pages/images/home.png' %}">
+            </a>
+
+            <button id="accountButton" class="button">
+                <img src="{% static 'pages/images/account.png' %}">
+            </button>
+
+            <div id="accountBox" class="dropdown">
+                <p>Hello, <b>{{ user.username }}</b>!</p>
+                <form action='logout/' method="POST">
+                    {% csrf_token %}
+                    <input type="submit" value="Logout"/>
+                </form>
+            </div>
+        </header>
+
+        <main>
+            {% block content %}
+            {% endblock %}
+        </main>
+
+        <footer>
+            <p>Header banner is an image derived from <a href="https://www.magnific.com/">magnific.com</a></p>
+        </footer>
+        
+        <script src="{% static 'pages/js/navigation.js' %}"></script>
+    </body>
+</html>

@@ -1,44 +1,39 @@
-<!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml">
-    <head>
-        <title>My Shelf</title>
-    </head>
- 
- 
-    <body>
-		<h1>My Shelf</h1>
- 
-        <table>
-		<tr>
-		<th style="text-align:left">Username: <td>{{user.username}} 
-		</table>
- 
-        <form action='logout/' method="POST">
-			{% csrf_token %}
-            <input type="submit" value="Logout"/>
-        </form>
+{% extends './base.html' %}
+{% load static %}
 
-        <br><br><a href="{% url 'home' %}">All books</a>
-        <a href="{% url 'home' %}?status=1">In progress</a>
-        <a href="{% url 'home' %}?status=2">To be read</a>
-        <a href="{% url 'home' %}?status=3">Finished</a>
-		
-        <h2>Your books</h2>
-        <ul>
-        {% for book in books %}
-            <li>
-                <a href="{% url 'book_detail' %}?bookid={{ book.id }}">{{ book.title }}</a>
-                <form action="{% url 'book_delete' %}?bookid={{ book.id }}" method="POST">
-                    {% csrf_token %}
-                    <button>Delete</button>
-                </form>
-            </li>
-        {% endfor %}
-        </ul>
+{% block title %}My Shelf{% endblock %}
 
-        <h2>Add book</h2>
-        {% url 'book_add' as add_url %}
-        {% include './book_form.html' with form_action=add_url %}
-    
-    </body>
-</html>
+{% block content %}
+    {% url 'home' as home_url %}
+    <ul class="topnav">
+        <li><a href="{{ home_url }}" class="{% if request.path == home_url and not request.GET.status %}active{% endif %}">All books</a></li>
+        <li><a href="{{ home_url }}?status=1" class="{% if request.path == home_url and request.GET.status == '1' %}active{% endif %}">In progress</a></li>
+        <li><a href="{{ home_url }}?status=2" class="{% if request.path == home_url and request.GET.status == '2' %}active{% endif %}">To be read</a></li>
+        <li><a href="{{ home_url }}?status=3" class="{% if request.path == home_url and request.GET.status == '3' %}active{% endif %}">Finished</a></li>
+    </ul>
+
+    <div class="flex-container">
+        <div style="width: 20%;">
+            <h2>Side panel</h2>
+        </div>
+
+        <div>
+            <h2>Your books</h2>
+            <ul>
+            {% for book in books %}
+                <li>
+                    <a href="{% url 'book_detail' %}?bookid={{ book.id }}">{{ book.title }}</a>
+                    <form action="{% url 'book_delete' %}?bookid={{ book.id }}" method="POST">
+                        {% csrf_token %}
+                        <button>Delete</button>
+                    </form>
+                </li>
+            {% endfor %}
+            </ul>
+
+            <h2>Add book</h2>
+            {% url 'book_add' as add_url %}
+            {% include './book_form.html' with form_action=add_url %}
+        </div>
+    </div>
+{% endblock %}

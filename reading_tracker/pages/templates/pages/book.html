@@ -1,29 +1,34 @@
-<h1>{{ book.title }}</h1>
-<ul>
-    <li>Author: {{ book.author }}</li>
-    <li>Status: {{ book.get_status_display }}</li>
-    <li>Rating: {{ book.rating }}</li>
-    <li>Book Diary:
-        <ul>
-            {% for note in notes %}
-            <li>
-                {{ note.text }}
-                <form action="{% url 'note_delete' %}?noteid={{ note.id }}" method="POST">
-                    {% csrf_token %}
-                    <button>Delete</button>
-                </form>
-                <a href="{% url 'note_edit' %}?noteid={{ note.id }}">Edit entry</a>
-            </li>
-            {% endfor %}
-        </ul>
-    </li>
-</ul>
-<h2>Add diary entry</h2>
-<form action="{% url 'note_add' %}?bookid={{ book.id }}" method="POST">
-    {% csrf_token %}
-    <label for="note_text">Text:</label><br/>
-    <input type="text" id="note_text" name="note_text" required="True"><br/>
-    <input type="submit" value="Save note">
-</form>
+{% extends './base.html' %}
 
-<a href="{% url 'book_edit' %}?bookid={{ book.id }}">Edit book</a>
+{% block title %}Book details{% endblock %}
+{% block content %}
+    <h1>{{ book.title }}</h1>
+    <ul>
+        <li>Author: {{ book.author }}</li>
+        <li>Status: {{ book.get_status_display }}</li>
+        <li>Rating: {{ book.rating }}</li>
+        <li>Book Diary:
+            <ul>
+                {% for note in notes %}
+                <li>
+                    {{ note.text }}
+                    <form action="{% url 'note_delete' %}?noteid={{ note.id }}" method="POST">
+                        {% csrf_token %}
+                        <button>Delete</button>
+                    </form>
+                    <a href="{% url 'note_edit' %}?noteid={{ note.id }}">Edit entry</a>
+                </li>
+                {% endfor %}
+            </ul>
+        </li>
+    </ul>
+    <h2>Add diary entry</h2>
+    <form action="{% url 'note_add' %}?bookid={{ book.id }}" method="POST">
+        {% csrf_token %}
+        <label for="note_text">Text:</label><br/>
+        <input type="text" id="note_text" name="note_text" required="True"><br/>
+        <input type="submit" value="Save note">
+    </form>
+
+    <a href="{% url 'book_edit' %}?bookid={{ book.id }}">Edit book</a>
+{% endblock %}
