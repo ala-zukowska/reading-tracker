@@ -6,12 +6,18 @@
     <link rel="stylesheet" type="text/css" href="{% static 'pages/css/book.css' %}">
 {% endblock %}
 {% block content %}
-<form action="{{ form_action }}{% if book_id %}?bookid={{ book_id }}{% endif %}" method="POST" class="subpage-content">
-    {% csrf_token %}
+    {% if is_editing %}
+        <form id="book-edit-form" action="{{ form_action }}{% if book_id %}?bookid={{ book_id }}{% endif %}" method="POST">
+            {% csrf_token %}
+        </form>
+    {% endif %}
+
     <div class="top-bar">
         {% if is_editing %}
             <h1>{{ form.title }}</h1>
-            <button type="submit" class="button end-item" title="Save book"><img src="{% static 'pages/images/save.png' %}"></button>
+            <button form="book-edit-form" type="submit" class="button end-item" title="Save book">
+                <img src="{% static 'pages/images/save.png' %}">
+            </button>
         {% else %}
             <h1>{{ book.title }}</h1>
             <a href="{% url 'book_edit' %}?bookid={{ book.id }}" class="button end-item" title="Edit book">
@@ -20,11 +26,11 @@
         {% endif %}
     </div>
     
-    <ul class="book-info">
+    <ul class="book-info subpage-content">
         <li><b>Author:</b> 
             {% if is_editing %}
-                <input type="text" id="author_firstname" name="author_firstname" value="{{ book.author.first_name }}" placeholder="First name" required="True">
-                <input type="text" id="author_surname" name="author_surname" value="{{ book.author.surname }}" placeholder="Surname" required="True">
+                <input type="text" form="book-edit-form" id="author_firstname" name="author_firstname" value="{{ book.author.first_name }}" placeholder="First name" required="True">
+                <input type="text" form="book-edit-form" id="author_surname" name="author_surname" value="{{ book.author.surname }}" placeholder="Surname" required="True">
             {% else %}
                 {{ book.author }}
             {% endif %}
@@ -72,5 +78,4 @@
             </div>
         </li>
     </ul>
-</form>
 {% endblock %}
