@@ -1,34 +1,76 @@
 {% extends './base.html' %}
+{% load static %}
 
 {% block title %}Book details{% endblock %}
+{% block extra_css %}
+    <link rel="stylesheet" type="text/css" href="{% static 'pages/css/book.css' %}">
+{% endblock %}
 {% block content %}
-    <h1>{{ book.title }}</h1>
-    <ul>
-        <li>Author: {{ book.author }}</li>
-        <li>Status: {{ book.get_status_display }}</li>
-        <li>Rating: {{ book.rating }}</li>
-        <li>Book Diary:
-            <ul>
+<form action="{{ form_action }}{% if book_id %}?bookid={{ book_id }}{% endif %}" method="POST" class="subpage-content">
+    {% csrf_token %}
+    <div class="top-bar">
+        {% if is_editing %}
+            <h1>{{ form.title }}</h1>
+            <button type="submit" class="button end-item" title="Save book"><img src="{% static 'pages/images/save.png' %}"></button>
+        {% else %}
+            <h1>{{ book.title }}</h1>
+            <a href="{% url 'book_edit' %}?bookid={{ book.id }}" class="button end-item" title="Edit book">
+                <img src="{% static 'pages/images/edit.png' %}">
+            </a>
+        {% endif %}
+    </div>
+    
+    <ul class="book-info">
+        <li><b>Author:</b> 
+            {% if is_editing %}
+                <input type="text" id="author_firstname" name="author_firstname" value="{{ book.author.first_name }}" placeholder="First name" required="True">
+                <input type="text" id="author_surname" name="author_surname" value="{{ book.author.surname }}" placeholder="Surname" required="True">
+            {% else %}
+                {{ book.author }}
+            {% endif %}
+        </li>
+        <li><b>Status:</b> 
+            {% if is_editing %}
+                <span class="status">{{ form.status }}</span>
+            {% else %}
+                <span class="status">{{ book.get_status_display }}</span>
+            {% endif %}
+        </li>
+        <li><b>Rating:</b> 
+            {% if is_editing %}
+                {{ form.rating }}
+            {% else %}
+                {% if book.rating %}{{ book.rating }}{% else %}Not rated yet{% endif %}
+            {% endif %}
+        </li>
+        <li><b>Book Diary:</b>
+            <a href="{% url 'note_add' %}?bookid={{ book.id }}" class="button end-item" id="add_note" title="Add diary entry">
+                <img src="{% static 'pages/images/add.png' %}">
+            </a>
+            <div class="diary-section">
                 {% for note in notes %}
-                <li>
-                    {{ note.text }}
-                    <form action="{% url 'note_delete' %}?noteid={{ note.id }}" method="POST">
-                        {% csrf_token %}
-                        <button>Delete</button>
-                    </form>
-                    <a href="{% url 'note_edit' %}?noteid={{ note.id }}">Edit entry</a>
-                </li>
+                <div class="card">
+                    <div class="card-actions">
+                        {% if not is_editing %}
+                            <a href="{% url 'note_edit' %}?noteid={{ note.id }}" class="button"><img src="{% static 'pages/images/edit.png' %}"></a>
+                            <form action="{% url 'note_delete' %}?noteid={{ note.id }}" method="POST">
+                            {% csrf_token %}
+                                <button class="button">
+                                    <img src="{% static 'pages/images/delete.png' %}">
+                                </button>
+                            </form>
+                        {% else %}
+                            <div style="height: 40px;"></div>
+                        {% endif %}
+                    </div>
+                    <div class="lined">
+                        <p>{{ note.text }}</p>
+                    </div>
+                    
+                </div>
                 {% endfor %}
-            </ul>
+            </div>
         </li>
     </ul>
-    <h2>Add diary entry</h2>
-    <form action="{% url 'note_add' %}?bookid={{ book.id }}" method="POST">
-        {% csrf_token %}
-        <label for="note_text">Text:</label><br/>
-        <input type="text" id="note_text" name="note_text" required="True"><br/>
-        <input type="submit" value="Save note">
-    </form>
-
-    <a href="{% url 'book_edit' %}?bookid={{ book.id }}">Edit book</a>
+</form>
 {% endblock %}

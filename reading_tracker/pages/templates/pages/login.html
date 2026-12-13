@@ -4,17 +4,20 @@
     <head>
         <title>Login</title>
         <link rel="stylesheet" type="text/css" href="{% static 'pages/css/style.css' %}">
+        <link rel="stylesheet" type="text/css" href="{% static 'pages/css/forms.css' %}">
     </head>
     <body>
         <header></header>
-
-        <h2>Login</h2>
-        <form method="post">
-          {% csrf_token %}
-          {{ form.as_p }}
-          <button type="submit">Login</button>
-        </form>
-
+        <div id="login-wrapper">
+            <h2 style="text-align: center;">Login</h2>
+            <form method="post">
+                <div id="lgin-box">
+                    {% csrf_token %}
+                    {{ form.as_p }}
+                    <input class="form-button" type="submit" value="Login">
+                </div>
+            </form>
+        </div>
         <footer>
             <p>Header banner is an image derived from <a href="https://www.magnific.com/">magnific.com</a></p>
         </footer>

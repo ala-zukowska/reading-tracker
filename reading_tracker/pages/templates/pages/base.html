@@ -4,6 +4,7 @@
     <head>
         <title>{% block title %}My Shelf{% endblock %}</title>
         <link rel="stylesheet" type="text/css" href="{% static 'pages/css/style.css' %}">
+        {% block extra_css %}{% endblock %}
     </head>
     <body>
         <header>

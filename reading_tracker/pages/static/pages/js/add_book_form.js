@@ -3,7 +3,7 @@ const ratingWrapper = document.getElementById("rating_wrapper");
 
 function toggleRating(){
     if (statuSelect.value === "3") {
-        ratingWrapper.style.display = "block";
+        ratingWrapper.style.display = "flex";
     } else {
         ratingWrapper.style.display = "none";
         document.getElementById("id_rating").value = ""

@@ -6,21 +6,23 @@ from .forms import BookForm
 @login_required
 def homePageView(request):
     status=request.GET.get('status')
-    if status == None:
-        books = Book.objects.filter(user=request.user)
-    else:
+    books = Book.objects.filter(user=request.user)
+    book_count = books.count()
+    books_read = Book.objects.filter(user=request.user, status=3).count()
+    if status != None:
         books = Book.objects.filter(user=request.user, status=status)
-    return render(request, 'pages/index.html', {'books': books, 'form': BookForm()})
+    return render(request, 'pages/index.html', {'books': books, 'form': BookForm(), 'book_count': book_count, 'books_read': books_read})
 
 @login_required
 def bookDetailView(request):
     book = get_object_or_404(Book, pk=request.GET.get('bookid'), user=request.user)
     notes = Private_Note.objects.filter(book=book)
-    return render(request, 'pages/book.html', {'book': book, 'notes': notes})
+    return render(request, 'pages/book.html', {'book': book, 'notes': notes, 'is_editing': False})
 
 @login_required
 def editBookView(request):
     book = get_object_or_404(Book, pk=request.GET.get('bookid'), user=request.user)
+    notes = Private_Note.objects.filter(book=book)
     old_author = book.author
     if request.method == 'POST':
         form = BookForm(request.POST, instance=book)
@@ -32,7 +34,7 @@ def editBookView(request):
             if not Book.objects.filter(author=old_author).exists():
                 old_author.delete()
         return redirect(f'/book/?bookid={book.id}')
-    return render(request, 'pages/book_edit.html', {'book': book, 'form': BookForm(instance=book)})
+    return render(request, 'pages/book.html', {'book': book, 'notes': notes, 'form': BookForm(instance=book), 'is_editing': True})
 
 @login_required
 def addBookView(request):
@@ -58,7 +60,8 @@ def addNoteView(request):
     book = get_object_or_404(Book, pk=request.GET.get('bookid'), user=request.user)
     if request.method == 'POST':
         Private_Note.objects.create(book=book, text= request.POST.get('note_text'))
-    return redirect(f'/book/?bookid={book.id}')
+        return redirect(f'/book/?bookid={book.pk}')
+    return render(request, 'pages/note_edit.html', {'book': book})
 
 @login_required
 def deleteNoteView(request):

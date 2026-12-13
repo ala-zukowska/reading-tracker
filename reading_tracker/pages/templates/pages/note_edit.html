@@ -1,12 +1,23 @@
 {% extends './base.html' %}
+{% load static %}
 
-{% block title %}Edit diary entry{% endblock %}
+{% block title %}Diary entry{% endblock %}
+{% block extra_css %}
+    <link rel="stylesheet" type="text/css" href="{% static 'pages/css/forms.css' %}">
+{% endblock %}
 {% block content %}
-    <h2>Edit diary entry</h2>
-    <form action="{% url 'note_edit' %}?noteid={{ note.id }}" method="POST">
+    <div class="top-bar">
+        <h1>
+            {% if note %}
+                Edit diary entry
+            {% else %}
+                Add diary entry
+            {% endif %}
+        </h1>
+    </div>
+    <form action="{% if note %}{% url 'note_edit' %}?noteid={{ note.id }}{% else %}{% url 'note_add' %}?bookid={{ book.id }}{% endif %}" method="POST" class="subpage-content" id="edit-page">
         {% csrf_token %}
-        <label for="note_text">Text:</label><br/>
-        <textarea id="note_text" name="note_text" rows="25" cols="100" placeholder="Enter text" required="True">{{ note.text }}</textarea><br/>
-        <input type="submit" value="Save note">
+        <textarea name="note_text" rows="8" cols="80" placeholder="Enter text ..." required="True">{{ note.text }}</textarea>
+        <input type="submit" class="form-button" value="Save note" style="align-self: flex-end">
     </form>
 {% endblock %}
