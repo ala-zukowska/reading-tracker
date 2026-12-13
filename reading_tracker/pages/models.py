@@ -1,6 +1,7 @@
 from django.db import models
 from django.contrib.auth.models import User
-from django.core.validators import MaxValueValidator, MinValueValidator 
+from django.core.validators import MaxValueValidator, MinValueValidator
+from encrypted_fields.fields import EncryptedTextField
 
 class Author(models.Model):
     first_name = models.CharField(max_length=35)
@@ -25,6 +26,6 @@ class Book(models.Model):
 
 class Private_Note(models.Model):
     book = models.ForeignKey(Book, on_delete=models.CASCADE)
-    text = models.TextField()
+    text = EncryptedTextField()
     def __str__(self):
             return self.text

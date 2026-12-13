@@ -3,6 +3,8 @@ from django.contrib.auth.decorators import login_required
 from .models import Book, Author, Private_Note
 from .forms import BookForm
 from django.http import JsonResponse
+import sqlite3
+from django.conf import settings
 
 @login_required
 def homePageView(request):
@@ -11,7 +13,18 @@ def homePageView(request):
     book_count = books.count()
     books_read = Book.objects.filter(user=request.user, status=3).count()
     if status != None:
-        books = Book.objects.filter(user=request.user, status=status)
+        #books = Book.objects.filter(user=request.user, status=status)
+        dbname = settings.DATABASES['default']['NAME']
+        conn = sqlite3.connect(dbname)
+        cursor = conn.cursor()
+        query = "SELECT id, title, rating, status, author_id, user_id FROM pages_book WHERE user_id = " + str(request.user.id) + " AND status = " + status
+        response = cursor.execute(query).fetchall()
+        conn.close()
+        books = []
+        for r in response:
+            book = Book(id=r[0], title=r[1], rating=r[2], status=r[3], author_id=r[4], user_id=r[5])
+            books.append(book)
+    
     return render(request, 'pages/index.html', {'books': books, 'form': BookForm(), 'book_count': book_count, 'books_read': books_read})
 
 @login_required

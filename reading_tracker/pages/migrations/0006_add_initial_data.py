@@ -83,12 +83,10 @@ def add_initial_data(apps, schema_editor):
         notes.append(note)
 
 
-
-
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('pages', '0004_book_status'),
+        ('pages', '0005_alter_private_note_text'),
     ]
 
     operations = [
