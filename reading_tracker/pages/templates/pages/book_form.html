@@ -1,6 +1,6 @@
 {% load static %}
 <link rel="stylesheet" type="text/css" href="{% static 'pages/css/forms.css' %}">
-<form action="{{ form_action }}{% if book_id %}?bookid={{ book_id }}{% endif %}" method="POST">
+<form id="book-edit-form" action="{{ form_action }}{% if book_id %}?bookid={{ book_id }}{% endif %}" method="POST">
     {% csrf_token %}
     <div>
         <label for="{{ form.title.id_for_label }}">Title:</label>
